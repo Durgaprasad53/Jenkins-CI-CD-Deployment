@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="9f9607a7-938c-4534-bcb5-b7d1ad067c62" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="jenkins-cicd-maven-deploymentFlow" doc:id="c15061b4-2e12-4178-8e01-59477be7141d" >
+		<http:listener doc:name="Listener" doc:id="5c4587b4-4575-417d-bb49-fb6ab743722d" config-ref="HTTP_Listener_config" path="/jenkins"/>
+		<set-payload value='#[[&#10;  {&#10;    "id": 101,&#10;    "name": "Rahul Sharma",&#10;    "age": 20,&#10;    "gender": "Male",&#10;    "course": "Computer Science",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 102,&#10;    "name": "Priya Reddy",&#10;    "age": 21,&#10;    "gender": "Female",&#10;    "course": "Information Technology",&#10;    "grade": "B"&#10;  },&#10;  {&#10;    "id": 103,&#10;    "name": "Arjun Patel",&#10;    "age": 22,&#10;    "gender": "Male",&#10;    "course": "Electronics",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 104,&#10;    "name": "Sneha Gupta",&#10;    "age": 20,&#10;    "gender": "Female",&#10;    "course": "Mechanical Engineering",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 105,&#10;    "name": "Vikram Singh",&#10;    "age": 23,&#10;    "gender": "Male",&#10;    "course": "Civil Engineering",&#10;    "grade": "C"&#10;  }&#10;]]' doc:name="Set Payload" doc:id="342cc067-03b5-47bc-928b-72837de0c401" />
+		<logger level="INFO" doc:name="Logger" doc:id="27a5d9c3-68b9-4548-87d9-a64bf2d118d7" message="#[payload]"/>
+		<ee:transform doc:name="Transform Message" doc:id="265809fe-810c-4f24-9ea1-7f702dd6e1e3" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>
