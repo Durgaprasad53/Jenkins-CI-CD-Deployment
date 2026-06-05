@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>com.mycompany</groupId>
+	<groupId>469e9fdb-66a0-442a-bd41-668b21a64f7c</groupId>
 	<artifactId>jenkins-cicd-maven-deployment</artifactId>
 	<version>1.0.0-SNAPSHOT</version>
 	<packaging>mule-application</packaging>
@@ -30,9 +30,46 @@
 				<version>${mule.maven.plugin.version}</version>
 				<extensions>true</extensions>
 			</plugin>
+						            <plugin>
+                <groupId>org.mule.tools.maven</groupId>
+                <artifactId>mule-maven-plugin</artifactId>
+                <version>${mule.maven.plugin.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <cloudhub2Deployment>
+                        <uri>https://anypoint.mulesoft.com</uri>
+                        <provider>MC</provider>
+                        <muleVersion>4.9.17</muleVersion>
+                        <server>anypoint-exchange-v3</server>
+                        <connectedAppClientId>c60aada09ed34f2598dae48f26082b78</connectedAppClientId>
+                        <connectedAppClientSecret>Eccc1Ddf6d02467495879aCA4f75D2DB</connectedAppClientSecret>
+                        <connectedAppGrantType>client_credentials</connectedAppGrantType>
+                        <!-- ✅ Connected App Org -->
+                        <businessGroupId>469e9fdb-66a0-442a-bd41-668b21a64f7c</businessGroupId>
+                        <environment>Dev</environment>
+                        <target>Cloudhub-US-East-2</target>
+                        <applicationName>jenkins-cicd-maven-deployment</applicationName>
+                        <replicas>1</replicas>
+                        <vCores>0.1</vCores>
+                        <deploymentTimeout>1200000</deploymentTimeout>
+                        <deploymentSettings>
+                            <lastMileSecurity>false</lastMileSecurity>
+                            <forwardSslSession>false</forwardSslSession>
+                            <generateDefaultPublicUrl>true</generateDefaultPublicUrl>
+                        </deploymentSettings>
+                    </cloudhub2Deployment>
+                </configuration>
+            </plugin>
 		</plugins>
 	</build>
-
+	  <distributionManagement>
+        <repository>
+            <id>anypoint-exchange-v3</id>
+            <name>Anypoint Exchange</name>
+            <url>https://maven.anypoint.mulesoft.com/api/v3/organizations/469e9fdb-66a0-442a-bd41-668b21a64f7c/maven</url>
+            <layout>default</layout>
+        </repository>
+    </distributionManagement>
 	<dependencies>
 		<dependency>
 			<groupId>org.mule.connectors</groupId>
